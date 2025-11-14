@@ -1,0 +1,2221 @@
+@ -1,644 +1,1704 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema POS (Punto de Venta)</title>
+    <!-- Carga de Tailwind CSS -->
+<html lang="en">
+
+<cabeza>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Menú semanal - Chef Franko en Verano Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Iconos (Ionicons) -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <style>
+        /* Fuente Inter para un look moderno */
+        body {
+            font-family: 'Inter', sans-serif;
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        .font-playfair {
+            familia tipográfica: 'Playfair Display', serif;
+        }
+
+        .font-inter {
+            familia tipográfica: 'Inter', sans-serif;
+        }
+
+        cuerpo {
+            fondo: gradiente lineal(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+        }
+
+        encabezamiento,
+        pie de página {
+            fondo: #fff;
+        }
+
+        .section-content {
+            fondo: #fff;
+            borde-radio: 16px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            relleno: 2 rem;
+            margen inferior: 2rem;
+            borde: 1px sólido #e2e8f0;
+        }
+
+        .nav-btn {
+            transición: suavidad de 0,3 s en todo;
+            fondo: #f8fafc;
+            color: #475569;
+            borde: 1px sólido #e2e8f0;
+        }
+
+        .nav-btn:hover {
+            fondo: #e2e8f0;
+            transformar: traslaciónY(-1px);
+        }
+
+        .nav-btn.active {
+            fondo: #0f172a;
+            color: #fff;
+            color de borde: #0f172a;
+            transformar: traslaciónY(-1px);
+        }
+
+        .dish-card {
+            fondo: #f8fafc;
+            borde: 1px sólido #e2e8f0;
+            borde-radio: 12px;
+            Relleno: 1,5 rem;
+            transición: suavidad de 0,3 s en todo;
+            posición: relativa;
+        }
+
+        .dish-card:hover {
+            transformar: traslaciónY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+        }
+
+        .dish-card.selected {
+            color de borde: #1dddeb;
+            fondo: gradiente lineal(135deg, #fdf2f8 0%, #fce7f3 100%);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2);
+        }
+
+        .special-highlight {
+            fondo: gradiente lineal(135 grados, #fef3c7 0%, #fde68a 100%);
+            borde: 1px sólido #e0c89e;
+        }
+        /* Estilos para la barra de scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+
+        .oculto {
+            pantalla: ninguna;
+        }
+
+        .day-btn {
+            transición: suavidad de 0,3 s en todo;
+            fondo: #f8fafc;
+            color: #64748b;
+            borde: 1px sólido #e2e8f0;
+        }
+
+        .day-btn:hover {
+            fondo: #fce7f3;
+            color: #c5babf;
+            transformar: traslaciónY(-1px);
+        }
+
+        .day-btn.active {
+            fondo: gradiente lineal(135 grados, #55424b 0%, #695f63 100%);
+            color: blanco;
+            color de borde: #adbe18ff;
+            box-shadow: 0 4px 12px rgba(72, 236, 86, 0.3);
+        }
+
+        .insignia-calorías {
+            posición: absoluta;
+            parte superior: 10px;
+            derecha: 10px;
+            fondo: gradiente lineal(135 grados, #10b981 0%, #059669 100%);
+            color: blanco;
+            relleno: 0,25rem 0,75rem;
+            radio de borde: 9999px;
+            tamaño de fuente: 0,75rem;
+            grosor de la fuente: 600;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .select-btn {
+            fondo: gradiente lineal(135 grados, #746c70 0%, #9e7e8c 100%);
+            color: blanco;
+            borde: ninguno;
+            relleno: 0,5 rem 1 rem;
+            borde-radio: 8px;
+            grosor de la fuente: 600;
+            cursor: puntero;
+            transición: suavidad de 0,3 s en todo;
+            ancho: 100%;
+            margen superior: 1rem;
+        }
+
+        .select-btn:hover {
+            transformar: traslaciónY(-1px);
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+        }
+
+        .select-btn.selected {
+            fondo: gradiente lineal(135 grados, #059669 0%, #047857 100%);
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* gris oscuro */
+
+        .cart-summary {
+            posición: fija;
+            parte inferior: 20px;
+            derecha: 20px;
+            fondo: blanco;
+            borde-radio: 16px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            Relleno: 1,5 rem;
+            borde: 2px sólido #7a7779;
+            Índice z: 1000;
+            ancho máximo: 300 píxeles;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gris más claro */
+            border-radius: 4px;
+
+        .artículo-carrito {
+            pantalla: flexible;
+            justificar-contenido: espacio-entre;
+            alinear elementos: centro;
+            relleno: 0,5 rem 0;
+            borde inferior: 1px sólido #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+
+        .submit-order-btn {
+            fondo: gradiente lineal(135 grados, #f59e0b 0%, #d97706 100%);
+            color: blanco;
+            borde: ninguno;
+            relleno: 0,75rem 1,5rem;
+            borde-radio: 12px;
+            grosor de la fuente: 700;
+            cursor: puntero;
+            transición: suavidad de 0,3 s en todo;
+            ancho: 100%;
+            margen superior: 1rem;
+            tamaño de fuente: 1rem;
+        }
+        /* Ocultar flechas de input numérico */
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+
+        .submit-order-btn:hover {
+            transformar: traslaciónY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+        input[type='number'] {
+            -moz-appearance: textfield;
+
+        .día del desayuno,
+        .día-de-almuerzo {
+            animación: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Estilos de Impresión */
+        @media print {
+            body * {
+                visibility: hidden;
+        @keyframes fadeIn {
+            de {
+                opacidad: 0;
+                transformar: traslaciónY(10px);
+            }
+            #ticket-to-print, #ticket-to-print * {
+                visibility: visible;
+
+            a {
+                opacidad: 1;
+                transformar: traslaciónY(0);
+            }
+            #ticket-to-print {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: #ffffff;
+                color: #000000;
+        }
+            .no-print {
+                display: none !important;
+
+        .dish-card::before {
+            contenido: '';
+            posición: absoluta;
+            superior: 0;
+            izquierda: -100%;
+            ancho: 100%;
+            altura: 100%;
+            fondo: gradiente lineal(90 grados, transparente, rgba(255, 255, 255, 0.4), transparente);
+            transición: izquierda 0,5 s;
+        }
+            #print-modal-content {
+                border: none !important;
+                box-shadow: none !important;
+
+        .dish-card:hover::before {
+            izquierda: 100%;
+        }
+
+        .special-highlight::after {
+            contenido: '✨';
+            posición: absoluta;
+            parte superior: 10px;
+            izquierda: 15px;
+            tamaño de fuente: 1.2rem;
+            animación: brillo 2s infinito;
+        }
+
+        @keyframes brillo {
+
+            0%,
+            100% {
+                transformar: escala(1) rotar(0 grados);
+                opacidad: 1;
+            }
+
+            50% {
+                transformar: escala(1.2) rotar(180 grados);
+                opacidad: 0,8;
+            }
+        }
+
+        .formulario-de-pedido {
+            fondo: #f0f9ff;
+            borde: 2px sólido #0ea5e9;
+            borde-radio: 12px;
+            Relleno: 1,5 rem;
+            margen superior: 2rem;
+        }
+
+        .mensaje-de-éxito {
+            fondo: gradiente lineal(135 grados, #d1fae5 0%, #a7f3d0 100%);
+            borde: 2px sólido #10b981;
+            color: #047857;
+            relleno: 1 rem;
+            borde-radio: 12px;
+            alineación del texto: centro;
+            grosor de la fuente: 600;
+        }
+
+        .información-de-contacto {
+            fondo: gradiente lineal(135 grados, #fef3c7 0%, #fde68a 100%);
+            borde: 2px sólido #f59e0b;
+            borde-radio: 12px;
+            Relleno: 1,5 rem;
+            margen superior: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Contenedor Principal de la App -->
+    <div id="app" class="flex h-screen overflow-hidden">
+
+        <!-- Columna Izquierda: Menú y Categorías -->
+        <div class="w-3/5 flex flex-col h-screen">
+            <!-- Encabezado -->
+            <header class="bg-gray-800 p-4 shadow-md flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Chef Franko POS</h1>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showHistoryModal()" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 flex items-center space-x-2">
+                        <ion-icon name="document-text-outline" class="text-xl"></ion-icon>
+                        <span>Historial</span>
+                    </button>
+                    <div class="text-lg font-semibold text-right">
+                        <span id="clock">12:00:00</span>
+                    </div>
+<body class="font-inter">
+    <header class="py-8 border-b border-gray-200 bg-white shadow-sm">
+        <div class="container mx-auto px-6 text-center flex flex-col items-center">
+            <img src="https://assets-global.website-files.com/62276c752c9a2d580437a345/624f7964573b3780376c6660_Verano_Logo_Small.png"
+                alt="Logotipo de Verano Estate" class="h-20 mx-auto mb-4 rounded-lg shadow-md"
+                onerror="this.src=''; this.alt='Logotipo de Verano Estate'; this.style.display='none';" />
+            <h1 class="font-playfair text-4xl md:text-5xl font-bold mb-2 text-gray-800">Menú del Chef Franko</h1>
+            <p class="text-lg text-gray-600">Una experiencia culinaria inolvidable en Verano Estate</p>
+        </div>
+    </header>
+
+            <!-- Pestañas de Categorías -->
+            <nav class="flex-shrink-0 bg-gray-800 p-2">
+                <div id="category-tabs" class="flex space-x-2 overflow-x-auto">
+                    <!-- Las pestañas se generarán aquí -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center gap-3 py-4 overflow-x-auto">
+                <button onclick="showSection('desayuno', this)"
+                    class="nav-btn px-6 py-3 rounded-full font-semibold active">🌅 Desayuno</button>
+                <button onclick="showSection('lunch', this)" class="nav-btn px-6 py-3 rounded-full font-semibold">🍽️
+                    Almuerzo</button>
+                <button onclick="showSection('cena', this)" class="nav-btn px-6 py-3 rounded-full font-semibold">🌙
+                    Cena</button>
+                <button onclick="showSection('alergias', this)" class="nav-btn px-6 py-3 rounded-full font-semibold">⚠️
+                    Alergias</button>
+                <button onclick="showSection('order', this)" class="nav-btn px-6 py-3 rounded-full font-semibold">📋 Mi
+                    Ordenar</button>
+            </div>
+        </div>
+    </nav>
+
+            <!-- Grid de Productos -->
+            <main id="menu-grid" class="flex-1 p-4 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Los productos se generarán aquí -->
+            </main>
+    <main class="container mx-auto px-6 py-8">
+        <!-- Sección de desayuno -->
+        <section id="breakfast" class="section-content">
+            <div class="text-center mb-8">
+                <h2 class="font-playfair text-4xl font-bold mb-4 text-gray-800">🌅 Desayunos de ensueño</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">Cada mañana es una nueva oportunidad para
+                    Despierta tus sentidos. Nuestros desayunos incluyen tocino ahumado artesanal y café de origen único.
+                </p>
+            </div>
+
+        <!-- Columna Derecha: Comanda / Ticket -->
+        <aside class="w-2/5 bg-gray-800 h-screen flex flex-col shadow-lg border-l-4 border-gray-700">
+            <!-- Encabezado de la Comanda -->
+            <div class="p-4 border-b border-gray-700">
+                <h2 class="text-xl font-bold">Comanda #<span id="order-number">1024</span></h2>
+            </div>
+            <!-- Selector de día -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-full p-2 shadow-lg border-2 border-pink-100">
+                    <div class="flex gap-2 overflow-x-auto">
+                        <button onclick="showBreakfastDay('monday', this)"
+                            class="day-btn active px-4 py-2 rounded-full font-semibold text-sm">Lunes</button>
+                        <button onclick="showBreakfastDay('tuesday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Mar</button>
+                        <button onclick="showBreakfastDay('wednesday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Miércoles</button>
+                        <button onclick="showBreakfastDay('thursday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Jue</button>
+                        <button onclick="showBreakfastDay('friday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Vie</button>
+                        <button onclick="showBreakfastDay('saturday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sábado</button>
+                        <button onclick="showBreakfastDay('sunday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sol</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Items en la Comanda -->
+            <div id="ticket-items" class="flex-1 p-4 overflow-y-auto">
+                <!-- Items de la comanda irán aquí -->
+                <p id="empty-ticket-message" class="text-gray-400 text-center mt-10">Agregue productos del menú...</p>
+            <!-- lunes -->
+            <div id="desayuno-lunes" class="día-de-desayuno">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="eggs-benedict" data-calories="485"
+                        precio de datos="18">
+                        <div class="calorie-badge">485 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">💫 Lunes Mágico</h3>
+                            <p class="text-pink-600 font-semibold">Huevos Benedict</p>
+                        </div>
+                        Huevos escalfados sobre panecillo inglés tostado, jamón canadiense
+                            y nuestra salsa holandesa secreta</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-xs font-semibold">Chef's
+                                Especialidad</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos Benedict - Lunes', 485, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌸 Acompañamientos del lunes</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-pink-500 mr-2"></span> Tocino ahumado con arce
+                            </li>
+                            <li class="flex items-center"><span class="text-pink-500 mr-2"></span> Colombiano Premium
+                                café</li>
+                            <li class="flex items-center"><span class="text-pink-500 mr-2"></span> Fresas con
+                                crema</li>
+                            <li class="flex items-center"><span class="text-pink-500 mr-2"></span> Brioche tostado
+                                pan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Costos -->
+            <div class="p-4 border-t border-gray-700 bg-gray-900">
+                <div class="space-y-2 text-lg">
+                    <div class="flex justify-between font-medium">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+            <!-- Martes -->
+            <div id="desayuno-martes" class="día-de-desayuno oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="huevos-rancheros" data-calories="520"
+                        precio de datos="16">
+                        <div class="calorie-badge">520 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🔥 Martes picante</h3>
+                            <p class="text-red-600 font-semibold">Huevos Rancheros</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Huevos fritos sobre tortilla crujiente con salsa roja casera,
+                            frijoles refritos y aguacate fresco</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold">Mexicano
+                                Tradición</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos Rancheros - Martes', 520, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="flex justify-between font-medium">
+                        <span>IVA (16%):</span>
+                        <span id="tax">$0.00</span>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌶️ Acompañamientos del martes</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-red-500 mr-2"></span> Chorizo ​​artesanal
+                            </li>
+                            <li class="flex items-center"><span class="text-red-500 mr-2"></span> Café de olla con
+                                canela</li>
+                            <li class="flex items-center"><span class="text-red-500 mr-2"></span> Pico de gallo fresco
+                            </li>
+                            <li class="flex items-center"><span class="text-red-500 mr-2"></span> Tortillas hechas a mano
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between text-2xl font-bold text-cyan-400">
+                        <span>TOTAL:</span>
+                        <span id="total">$0.00</span>
+                </div>
+            </div>
+
+                <!-- Botones de Acción -->
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <button onclick="clearOrder()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-lg transition duration-200 flex items-center justify-center space-x-2">
+                        <ion-icon name="trash-outline" class="text-2xl"></ion-icon>
+                        <span>Cancelar</span>
+                    </button>
+                    <button onclick="showPaymentModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow-lg transition duration-200 flex items-center justify-center space-x-2">
+                        <ion-icon name="card-outline" class="text-2xl"></ion-icon>
+                        <span>Cobrar</span>
+                    </button>
+            <!-- Miércoles -->
+            <div id="desayuno-miércoles" class="día-de-desayuno oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="eggs-florentine" data-calories="395"
+                        precio de datos="17">
+                        <div class="calorie-badge">395 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🌿 Miércoles Verde</h3>
+                            <p class="text-green-600 font-semibold">Huevos Florentinos</p>
+                        </div>
+                        Huevos escalfados sobre espinacas salteadas con ajo y cabra
+                            salsa holandesa de queso y hierbas</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Saludable
+                                Opción</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos Florentinos - Miércoles', 395, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🥬 Acompañamientos del miércoles</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-green-500 mr-2"></span> Salmón ahumado</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2"></span> Té verde jazmín
+                            </li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2"></span> Aguacate con lima
+                            </li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2"></span> Entero artesanal
+                                pan de cereales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+            <!-- Jueves -->
+            <div id="desayuno-jueves" class="día-desayuno oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="truffle-scrambled" data-calories="445"
+                        precio de datos="22">
+                        <div class="calorie-badge">445 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🧀 Jueves Cremoso</h3>
+                            <p class="text-yellow-600 font-semibold">Huevos revueltos con trufa</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Huevos revueltos suaves con crema, queso gruyere y
+                            aceite de trufa, servido con cebollino fresco</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold">Gourmet
+                                Lujo</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos revueltos con trufa - Jueves', 445, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">✨ Acompañamientos del jueves</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-yellow-500 mr-2"></span> Panceta crujiente
+                            </li>
+                            <li class="flex items-center"><span class="text-yellow-500 mr-2"></span> Capuchino italiano
+                            </li>
+                            <li class="flex items-center"><span class="text-yellow-500 mr-2"></span> Champiñones salteados
+                            </li>
+                            <li class="flex items-center"><span class="text-yellow-500 mr-2"></span> Croissant de mantequilla
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Modal de Pago -->
+    <div id="payment-modal" class="fixed inset-0 bg-gray-900 bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg shadow-2xl p-8 w-full max-w-md border-t-4 border-cyan-400">
+            <h2 class="text-3xl font-bold text-center mb-6">Procesar Pago</h2>
+            <div class="text-center mb-6">
+                <span class="text-gray-400 text-lg">Total a Pagar</span>
+                <p id="modal-total" class="text-6xl font-extrabold text-cyan-400">$0.00</p>
+            <!-- Viernes -->
+            <div id="breakfast-friday" class="breakfast-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="mexican-scrambled" data-calories="465"
+                        precio de datos="15">
+                        <div class="calorie-badge">465 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🎉 ¡Feliz viernes!</h3>
+                            <p class="text-purple-600 font-semibold">Huevos a la mexicana</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Huevos revueltos con tomate, cebolla, chile serrano y
+                            cilantro fresco, estilo tradicional</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-semibold">Auténtico
+                                Sabor</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos estilo mexicano - Viernes', 465, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🎊 Acompañamientos del viernes</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-purple-500 mr-2"></span> Machaca del norte
+                            </li>
+                            <li class="flex items-center"><span class="text-purple-500 mr-2"></span> Fuerte estadounidense
+                                café</li>
+                            <li class="flex items-center"><span class="text-purple-500 mr-2"></span> Salsa verde picante
+                            </li>
+                            <li class="flex items-center"><span class="text-purple-500 mr-2"></span> Tortillas de maíz
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sábado -->
+            <div id="breakfast-saturday" class="breakfast-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="migas" data-calories="510" data-price="16">
+                        <div class="calorie-badge">510 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🥞 Dulce sábado</h3>
+                            <p class="text-blue-600 font-semibold">Huevos con migas</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Huevos revueltos con tortilla frita crujiente y poblano
+                            pimienta y queso Oaxaca derretido</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">Comodidad
+                                Comida</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos con migas - Sábado', 510, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌈 Acompañamientos del sábado</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-blue-500 mr-2"></span> Tocino glaseado con arce
+                            </li>
+                            <li class="flex items-center"><span class="text-blue-500 mr-2"></span> Chocolate caliente</li>
+                            Miel de abeja natural
+                            </li>
+                            <li class="flex items-center"><span class="text-blue-500 mr-2"></span> Pan dulce mexicano
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="processPayment('Efectivo')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg shadow-lg text-lg flex items-center justify-center space-x-3 transition duration-200">
+                    <ion-icon name="cash-outline" class="text-3xl"></ion-icon>
+                    <span>Efectivo</span>
+                </button>
+                <button onclick="processPayment('Tarjeta')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-lg shadow-lg text-lg flex items-center justify-center space-x-3 transition duration-200">
+                    <ion-icon name="card-outline" class="text-3xl"></ion-icon>
+                    <span>Tarjeta</span>
+                </button>
+                <button onclick="processPayment('Cargo Habitación')" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-lg shadow-lg text-lg flex items-center justify-center space-x-3 transition duration-200">
+                    <ion-icon name="bed-outline" class="text-3xl"></ion-icon>
+                    <span>Cargo Habitación</span>
+                </button>
+                <button onclick="processPayment('Transferencia')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 rounded-lg shadow-lg text-lg flex items-center justify-center space-x-3 transition duration-200">
+                    <ion-icon name="swap-horizontal-outline" class="text-3xl"></ion-icon>
+                    <span>Transferencia</span>
+                </button>
+            <!-- Domingo -->
+            <div id="breakfast-sunday" class="breakfast-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="motulenos" data-calories="580" data-price="19">
+                        <div class="calorie-badge">580 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">👑 Domingo Real</h3>
+                            <p class="text-indigo-600 font-semibold">Huevos Motuleños</p>
+                        </div>
+                        Huevos fritos sobre tortilla tostada con frijoles y tomate
+                            salsa, jamón, guisantes y plátano</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold">Yucatecano
+                                Especialidad</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Huevos Motuleños - Domingo', 580, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🏰 Acompañamientos de domingo</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center"><span class="text-indigo-500 mr-2">♥</span> Jamón serrano</li>
+                            <li class="flex items-center"><span class="text-indigo-500 mr-2">♥</span> Espresso doble
+                            </li>
+                            <li class="flex items-center"><span class="text-indigo-500 mr-2">♥</span> Queso manchego
+                            </li>
+                            <li class="flex items-center"><span class="text-indigo-500 mr-2">♥</span> Jugo de naranja fresco
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            <button onclick="hidePaymentModal()" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-lg shadow-lg text-lg mt-4 transition duration-200">
+                Cancelar
+            </button>
+            </div>
+        </section>
+
+        <!-- Sección de almuerzo -->
+        <section id="almuerzo" class="section-content hidden">
+            <div class="text-center mb-8">
+                <h2 class="font-playfair text-4xl font-bold mb-4 text-gray-800">🍽️ Almuerzos de ensueño</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">Cada mediodía es una celebración de
+                    sabores. Nuestros almuerzos gourmet incluyen aperitivo, plato principal, guarniciones selectas y postre.
+                    que endulzará tu tarde con amor.
+            </div>
+
+    <!-- Modal de Impresión de Ticket -->
+    <div id="print-modal" class="fixed inset-0 bg-gray-900 bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div id="print-modal-content" class="bg-gray-800 rounded-lg shadow-2xl w-full max-w-md border-t-4 border-cyan-400">
+            <h2 class="text-2xl font-bold text-center p-6 bg-gray-700 rounded-t-lg">Ticket de Venta</h2>
+            <!-- Selector de día -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-full p-2 shadow-lg border-2 border-pink-100">
+                    <div class="flex gap-2 overflow-x-auto">
+                        <button onclick="showLunchDay('lunes', this)"
+                            class="day-btn active px-4 py-2 rounded-full font-semibold text-sm">Lunes</button>
+                        <button onclick="showLunchDay('martes', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Mar</button>
+                        <button onclick="showLunchDay('wednesday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Miércoles</button>
+                        <button onclick="showLunchDay('jueves', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Jue</button>
+                        <button onclick="showLunchDay('viernes', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Vie</button>
+                        <button onclick="showLunchDay('sábado', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sábado</button>
+                        <button onclick="showLunchDay('domingo', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sol</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido del Ticket para Imprimir -->
+            <div id="ticket-to-print" class="p-6 text-gray-900 bg-white">
+            <!-- Almuerzo del lunes -->
+            <div id="lunes-almuerzo" class="día-almuerzo">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="grilled-salmon" data-calories="650"
+                        precio de datos="28">
+                        <div class="calorie-badge">650 calorías</div>
+                        <div class="text-center mb-4">
+                    <h3 class="text-xl font-bold">Restaurante "La Villa"</h3>
+                    <p class="text-sm">Av. Siempre Viva 123, Puerto Vallarta</p>
+                    <p class="text-sm">R.F.C. VIL123456ABC</p>
+                    <hr class="border-dashed border-gray-400 my-2">
+                    <p class="text-sm font-bold">ORDEN: #<span id="print-order-id"></span></p>
+                    <p class="text-sm">Fecha: <span id="print-date"></span></p>
+                    <p class="text-sm">Método de Pago: <span id="print-method"></span></p>
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">💕 Lunes Romántico</h3>
+                            <p class="text-pink-600 font-semibold">Salmón a la parrilla</p>
+                        </div>
+                        Salmón noruego con risotto de espárragos y vino blanco
+                            reducción y aceite de hierbas finas</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-xs font-semibold">Chef's
+                                Especialidad</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Salmón a la parrilla - Almuerzo del lunes', 650, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                <hr class="border-dashed border-gray-400 my-2">
+                <!-- Items -->
+                <div id="print-items" class="text-sm space-y-1">
+                    <!-- items se inyectan aquí -->
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌸 Menú completo del lunes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Carpaccio de remolacha con queso de cabra
+                            </div>
+                <hr class="border-dashed border-gray-400 my-2">
+                <!-- Totales -->
+                <div class="text-sm space-y-1 font-medium">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span id="print-subtotal"></span>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                Guarnición: Verduras baby al vapor
+                            </div>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Panna cotta de frutos rojos
+                            </div>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Agua de hibisco con menta
+                            </div>
+                    <div class="flex justify-between">
+                        <span>IVA (16%):</span>
+                        <span id="print-tax"></span>
+                        </div>
+                    <div class="flex justify-between font-bold text-lg">
+                        <span>TOTAL:</span>
+                        <span id="print-total"></span>
+                    </div>
+                </div>
+                <hr class="border-dashed border-gray-400 my-2">
+                <p class="text-center text-xs font-semibold mt-4">¡Gracias por su visita!</p>
+            </div>
+
+            <!-- Botones del Modal (No Imprimibles) -->
+            <div class="p-6 bg-gray-800 rounded-b-lg flex space-x-4 no-print">
+                <button onclick="finalizeOrder()" class="w-1/2 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-lg shadow-lg text-lg transition duration-200">
+                    Cerrar
+                </button>
+                <button onclick="printTicket()" class="w-1/2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-lg shadow-lg text-lg flex items-center justify-center space-x-3 transition duration-200">
+                    <ion-icon name="print-outline" class="text-2xl"></ion-icon>
+                    <span>Imprimir</span>
+                </button>
+            <!-- Almuerzo del martes -->
+            <div id="lunch-tuesday" class="lunch-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="carne-asada" data-calories="720"
+                        precio de datos="26">
+                        <div class="calorie-badge">720 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🔥 Martes Ardiente</h3>
+                            <p class="text-red-600 font-semibold">Carne asada del norte</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Arrachara marinada durante 24 horas con chiles, servida con
+                            guacamole casero y tortillas de harina</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold">Mexicano
+                                Tradición</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Carne Asada del Norte - Almuerzo del Martes', 720, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌶️ Menú completo del martes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Sopa de tortilla con aguacate
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                Guarnición: frijoles charros y nopales
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Flan napolitano con cajeta
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Agua de horchata con canela
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Modal de Historial de Órdenes -->
+    <div id="history-modal" class="fixed inset-0 bg-gray-900 bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg shadow-2xl p-8 w-full max-w-2xl border-t-4 border-cyan-400 h-3/4 flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-center">Historial de Órdenes</h2>
+                <button onclick="hideHistoryModal()" class="text-gray-400 hover:text-white transition duration-200">
+                    <ion-icon name="close-circle-outline" class="text-4xl"></ion-icon>
+                </button>
+            <!-- Almuerzo del miércoles -->
+            <div id="miércoles-almuerzo" class="día-almuerzo oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="mediterranean-chicken" data-calories="580"
+                        precio de datos="24">
+                        <div class="calorie-badge">580 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🌿 Miércoles Saludable</h3>
+                            <p class="text-green-600 font-semibold">Pollo mediterráneo</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Pechuga de pollo orgánica con quinoa tricolor, asada
+                            verduras y salsa de yogur griego</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Saludable
+                                Opción</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pollo mediterráneo - Almuerzo de miércoles', 580, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🥬 Menú completo del miércoles</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Ensalada griega con aceitunas
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Hummus con pan de pita
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                Postre: Yogur con miel y frutos secos
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Té verde con limón
+                            </div>
+                        </div>
+            <div id="history-list" class="flex-1 overflow-y-auto space-y-4 pr-2">
+                <!-- El historial de órdenes se inyecta aquí -->
+                    </div>
+                </div>
+            </div>
+
+    <!-- Modal de Confirmación (Alerta Personalizada) -->
+    <div id="alert-modal" class="fixed inset-0 bg-gray-900 bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg shadow-2xl p-8 w-full max-w-sm border-t-4 border-green-500">
+            <div class="text-center">
+                <div id="alert-icon" class="flex items-center justify-center text-green-500 text-6xl mb-4">
+                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <!-- Almuerzo del jueves -->
+            <div id="jueves-almuerzo" class="día-almuerzo oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="truffle-pasta" data-calories="680"
+                        precio de datos="32">
+                        <div class="calorie-badge">680 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">✨ Jueves de lujo</h3>
+                            <p class="text-yellow-600 font-semibold">Pasta con trufa</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Fettuccine casero con salsa de trufa negra y queso Reggiano
+                            parmesano y aceite de oliva virgen extra</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold">Gourmet
+                                Lujo</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pasta con trufa - Almuerzo del jueves', 680, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">👑 Menú completo del jueves</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Bruschetta con tomate y albahaca
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                Guarnición: Ensalada de rúcula y parmesano
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Tiramisú tradicional
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Limonada italiana con albahaca
+                            </div>
+                        </div>
+                <h3 id="alert-title" class="text-2xl font-bold mb-2">Pago Exitoso</h3>
+                <p id="alert-message" class="text-gray-300 mb-6">La orden ha sido procesada.</p>
+                <button onclick="hideAlertModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg transition duration-200">
+                    Aceptar
+                </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Almuerzo del viernes -->
+            <div id="lunch-friday" class="lunch-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="gourmet-tacos" data-calories="620"
+                        precio de datos="22">
+                        <div class="calorie-badge">620 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🎉 ¡Feliz viernes!</h3>
+                            <p class="text-purple-600 font-semibold">Tacos Gourmet</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Tres tacos artesanales: carnitas, pescado empanizado y
+                            vegetariano, con salsas caseras</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-semibold">Auténtico
+                                Sabor</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Tacos Gourmet - Almuerzo de Viernes', 620, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🎊 Menú completo del viernes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Guacamole con totopos artesanales
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Arroz y frijoles mexicanos
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Churros con chocolate caliente
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Margarita sin alcohol
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    <script>
+        // --- Base de Datos (Simulada) ---
+        // ESTE ES SU MENÚ DE AUTOR, AHORA CARGADO EN EL POS
+        const menuItems = [
+            // Entradas
+            { id: 1, name: "Tostada de Atún (Autor)", price: 290, category: "Entradas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Tostada" },
+            { id: 2, name: "Crema de Langosta", price: 350, category: "Entradas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Langosta" },
+
+            // Platos Fuertes
+            { id: 3, name: "Filete Mignon (Local)", price: 650, category: "Fuertes", img: "https://placehold.co/300x200/2d3748/ffffff?text=Filete" },
+            { id: 4, name: "Robalo en Costra de Sal", price: 580, category: "Fuertes", img: "https://placehold.co/300x200/2d3748/ffffff?text=Robalo" },
+            { id: 5, name: "Pato Confitado", price: 550, category: "Fuertes", img: "https://placehold.co/300x200/2d3748/ffffff?text=Pato" },
+            { id: 6, name: "Hamburguesa Gourmet", price: 380, category: "Fuertes", img: "https://placehold.co/300x200/2d3748/ffffff?text=Burger" },
+            { id: 7, name: "Tacos de Arrachera", price: 360, category: "Fuertes", img: "https://placehold.co/300x200/2d3748/ffffff?text=Tacos" },
+
+            // Bebidas
+            { id: 8, name: "Margarita (Premium)", price: 210, category: "Bebidas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Margarita" },
+            { id: 9, name: "Vino Tinto (Copa)", price: 250, category: "Bebidas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Vino" },
+            { id: 10, name: "Agua Embotellada", price: 80, category: "Bebidas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Agua" },
+            { id: 11, name: "Carajillo", price: 190, category: "Bebidas", img: "https://placehold.co/300x200/2d3748/ffffff?text=Carajillo" },
+            
+            // Postres
+            { id: 12, name: "Flan de la Casa", price: 150, category: "Postres", img: "https://placehold.co/300x200/2d3748/ffffff?text=Flan" },
+            { id: 13, name: "Pastel de Chocolate", price: 180, category: "Postres", img: "https://placehold.co/300x200/2d3748/ffffff?text=Pastel" }
+        ];
+
+        // --- Estado de la Aplicación ---
+        let currentOrder = []; // Aquí se guarda la comanda actual
+        let orderHistory = []; // Historial de órdenes pagadas
+        let currentCategory = "Entradas"; // Categoría por defecto (Cambiado de "Desayuno" a "Entradas")
+        let orderNumber = 1024; // Número de orden inicial
+
+        // --- Elementos del DOM ---
+        const menuGrid = document.getElementById('menu-grid');
+        const categoryTabsContainer = document.getElementById('category-tabs');
+        const ticketItemsContainer = document.getElementById('ticket-items');
+        const emptyTicketMessage = document.getElementById('empty-ticket-message');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const totalEl = document.getElementById('total');
+        const orderNumberEl = document.getElementById('order-number');
+        const clockEl = document.getElementById('clock');
+        const paymentModal = document.getElementById('payment-modal');
+        const modalTotalEl = document.getElementById('modal-total');
+        const alertModal = document.getElementById('alert-modal');
+        const printModal = document.getElementById('print-modal');
+        const historyModal = document.getElementById('history-modal');
+
+        // --- Lógica de la Aplicación ---
+
+        // Función para inicializar el POS
+        function init() {
+            loadOrderHistory(); // Cargar historial primero
+            orderNumberEl.textContent = orderNumber;
+            renderCategories();
+            renderMenu(currentCategory);
+            updateClock();
+            setInterval(updateClock, 1000);
+            updateTicket();
+        }
+
+        // Actualiza el reloj
+        function updateClock() {
+            clockEl.textContent = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        // Renderiza las pestañas de categorías
+        function renderCategories() {
+            // ... (Sin cambios)
+            const categories = [...new Set(menuItems.map(item => item.category))];
+            categoryTabsContainer.innerHTML = ''; // Limpiar pestañas
+            categories.forEach(category => {
+                const isActive = category === currentCategory;
+                const tab = document.createElement('button');
+                tab.textContent = category;
+                tab.className = `px-6 py-3 font-semibold rounded-lg transition duration-200 whitespace-nowrap ${
+                    isActive 
+                        ? 'bg-cyan-500 text-white shadow-lg' 
+                        : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                }`;
+                tab.onclick = () => {
+                    currentCategory = category;
+                    renderCategories();
+                    renderMenu(currentCategory);
+                };
+                categoryTabsContainer.appendChild(tab);
+            });
+        }
+            <!-- Almuerzo del sábado -->
+            <div id="lunch-saturday" class="lunch-day hidden">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="seafood-paella" data-calories="750"
+                        precio de datos="35">
+                        <div class="calorie-badge">750 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🌊 Sábado Marino</h3>
+                            <p class="text-blue-600 font-semibold">Paella de marisco</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Paella valenciana con gambas, mejillones, pulpo y
+                            azafrán auténtico, cocinado en paellera tradicional</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">Español
+                                Tradición</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Paella de marisco - Almuerzo de sábado', 750, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌊 Menú completo del sábado</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Ceviche de pescado blanco
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Pan de ajo y alioli
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Crema catalana
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Sangría blanca sin alcohol
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        // Renderiza los productos en el grid
+        function renderMenu(category) {
+            // ... (Sin cambios)
+            menuGrid.innerHTML = ''; // Limpiar grid
+            const items = menuItems.filter(item => item.category === category);
+            <!-- Almuerzo del domingo -->
+            <div id="almuerzo-domingo" class="día-almuerzo oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="rosemary-lamb" data-calories="820"
+                        precio de datos="38">
+                        <div class="calorie-badge">820 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">👑 Domingo Real</h3>
+                            <p class="text-indigo-600 font-semibold">Cordero de Romero</p>
+                        </div>
+                        Pierna de cordero lechal con costra de hierbas y puré de patatas con trufa.
+                            y reducción de vino tinto</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold">Domingo
+                                Banquete</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Cordero al romero - Almuerzo de domingo', 820, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🏰 Menú completo del domingo</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Consomé de cordero con verduras
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Ratatouille provenzal
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Tarta tatin de manzana
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Jugo de uva espumoso
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de la cena -->
+        <section id="cena" class="section-content hidden">
+            <div class="text-center mb-8">
+                <h2 class="font-playfair text-4xl font-bold mb-4 text-gray-800">🌙 Cenas Gourmet Mexicanas Contemporáneas
+                </h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">Sofisticada cocina mexicana
+                    Reinterpretado por el chef Franko. Sabores tradicionales realzados con técnicas contemporáneas y productos de primera calidad.
+                    ingredientes.</p>
+            </div>
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-gray-800 rounded-lg shadow-lg overflow-hidden cursor-pointer transition duration-300 hover:scale-105 hover:shadow-cyan-500/30 border-2 border-gray-700 hover:border-cyan-500";
+                card.onclick = () => addToOrder(item.id);
+            <!-- Selector de día -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-full p-2 shadow-lg border-2 border-pink-100">
+                    <div class="flex gap-2 overflow-x-auto">
+                        <button onclick="showDinnerDay('monday', this)"
+                            class="day-btn active px-4 py-2 rounded-full font-semibold text-sm">Lunes</button>
+                        <button onclick="showDinnerDay('martes', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Mar</button>
+                        <button onclick="showDinnerDay('wednesday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Miércoles</button>
+                        <button onclick="showDinnerDay('jueves', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Jue</button>
+                        <button onclick="showDinnerDay('friday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Vie</button>
+                        <button onclick="showDinnerDay('saturday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sábado</button>
+                        <button onclick="showDinnerDay('sunday', this)"
+                            class="day-btn px-4 py-2 rounded-full font-semibold text-sm">Sol</button>
+                    </div>
+                </div>
+            </div>
+
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg truncate">${item.name}</h3>
+                        <p class="text-cyan-400 font-semibold text-xl">$${item.price.toFixed(2)}</p>
+            <!-- Cena del lunes -->
+            <div id="cena-lunes" class="cena-día">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="duck-mole" data-calories="850">
+                        <div class="calorie-badge">850 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🦆 Lunes elegante</h3>
+                            <p class="text-pink-600 font-semibold">Pechuga de pato con mole negro</p>
+                        </div>
+                        Pechuga de pato confitada con mole oaxaqueño de 28 ingredientes
+                            negro, puré de batata y microvegetales</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-xs font-semibold">Oaxaqueño
+                                Patrimonio</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pechuga de pato con mole negro - Cena del lunes', 850, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌸 Experiencia completa de lunes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Quesadilla de huitlacoche con trufa
+                            </div>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Esquites con cotija y chile piquín
+                            </div>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Soufflé de chocolate abuelita
+                            </div>
+                            <div class="flex items-center"><span class="text-pink-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Cóctel artesanal de mezcal
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                `;
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Añade un producto a la comanda
+        function addToOrder(itemId) {
+            // ... (Sin cambios)
+            const existingItem = currentOrder.find(item => item.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                const item = menuItems.find(item => item.id === itemId);
+                currentOrder.push({ ...item, quantity: 1 });
+            }
+            updateTicket();
+        }
+
+        // Actualiza la comanda (ticket)
+        function updateTicket() {
+            // ... (Casi sin cambios)
+            ticketItemsContainer.innerHTML = ''; 
+
+            if (currentOrder.length === 0) {
+                emptyTicketMessage.classList.remove('hidden');
+                ticketItemsContainer.innerHTML = '<p id="empty-ticket-message" class="text-gray-400 text-center mt-10">Agregue productos del menú...</p>';
+            } else {
+                emptyTicketMessage.classList.add('hidden');
+                currentOrder.forEach(item => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = "bg-gray-900 rounded-lg p-3 mb-3 flex items-center shadow";
+                    itemEl.innerHTML = `
+                        <div class="flex-1">
+                            <p class="font-bold text-white truncate">${item.name}</p>
+                            <p class="text-cyan-400 font-medium">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-700 w-8 h-8 rounded-full font-bold text-lg hover:bg-red-600 transition duration-200">-</button>
+                            <span class="font-bold text-xl w-8 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-700 w-8 h-8 rounded-full font-bold text-lg hover:bg-green-600 transition duration-200">+</button>
+                        </div>
+                        <div class="w-20 text-right font-bold text-lg pl-3">
+                            $${(item.price * item.quantity).toFixed(2)}
+                        </div>
+                    `;
+                    ticketItemsContainer.appendChild(itemEl);
+                });
+            }
+            <!-- Cena del martes -->
+            <div id="cena-martes" class="día-cena oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="octopus-pipian" data-calories="720">
+                        <div class="calorie-badge">720 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🐙 Martes del océano</h3>
+                            Pulpo con pipián verde
+                        </div>
+                        Pulpo a la parrilla con pipián de pepitas de calabaza y ensalada de nopal
+                            y reducción de hibisco</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold">Costero
+                                Tradición</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pulpo con Pipián Verde - Cena de los martes', 720, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌶️ Experiencia completa de martes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Aguachile negro con pepino
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Quintonil con epazote
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Helado de mamey con amaranto
+                            </div>
+                            <div class="flex items-center"><span class="text-red-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Tepache con piña y canela
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            // Calcular totales
+            const subtotal = currentOrder.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.16; // 16% IVA
+            const total = subtotal + tax;
+            <!-- Cena del miércoles -->
+            <div id="cena-miércoles" class="cena-día oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="lamb-cochinita" data-calories="780">
+                        <div class="calorie-badge">780 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🌿 Miércoles de hierbas</h3>
+                            <p class="text-green-600 font-semibold">Cordero Cochinita Pibil al estilo</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Cordero cocinado a fuego lento en hojas de plátano con achiote,
+                            cebollas rojas encurtidas y aceite de habanero</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Yucatecano
+                                Innovación</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Cordero Cochinita Pibil - Cena de miércoles', 780, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🥬 Experiencia completa de miércoles</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Sopa de lima con aguacate
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                Guarnición: Frijoles negros con epazote
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                Postre: Marquesita con Nutella y queso
+                            </div>
+                            <div class="flex items-center"><span class="text-green-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Xtabentún con miel
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            taxEl.textContent = `$${tax.toFixed(2)}`;
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+            <!-- Cena del jueves -->
+            <div id="cena-jueves" class="cena-día oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="beef-chile-nogada" data-calories="920">
+                        <div class="calorie-badge">920 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🧀 Jueves Cremoso</h3>
+                            <p class="text-yellow-600 font-semibold">Lomo de res en chile en nogada</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Carne de res de primera calidad con chile poblano relleno de frutas,
+                            salsa de crema de nueces y granada</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold">Patriótico
+                                Elegancia
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Beef Tenderloin Chile en Nogada - Thursday Dinner', 920, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">✨ Experiencia completa del jueves</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Chiles toreados con mezcal
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Arroz mexicano con azafrán
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                Postre: Tres leches con canela
+                            </div>
+                            <div class="flex items-center"><span class="text-yellow-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Pulque curado con frutas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        // Actualiza la cantidad de un item o lo elimina
+        function updateQuantity(itemId, change) {
+            // ... (Sin cambios)
+            const item = currentOrder.find(item => item.id === itemId);
+            if (!item) return;
+            <!-- Cena del viernes -->
+            <div id="cena-viernes" class="día-cena oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="fish-veracruz" data-calories="680">
+                        <div class="calorie-badge">680 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🎉 ¡Feliz viernes!</h3>
+                            <p class="text-purple-600 font-semibold">Pargo rojo al estilo Veracruz</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Pargo rojo entero con tomates, aceitunas, alcaparras,
+                            jalapeños y vino blanco</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-semibold">Puerto
+                                Tradición</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pargo rojo estilo Veracruz - Cena de viernes', 680, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🎊 Experiencia completa de viernes</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Cóctel de camarones con aguacate
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Acompañamiento:</strong> Arroz con coco y plátano
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Flan de coco con ron
+                            </div>
+                            <div class="flex items-center"><span class="text-purple-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Agua de jamaica con menta
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            if (change > 0) {
+                item.quantity++;
+            } else if (change < 0) {
+                item.quantity--;
+                if (item.quantity <= 0) {
+                    // Eliminar item si la cantidad es 0 o menos
+                    currentOrder = currentOrder.filter(i => i.id !== itemId);
+                }
+            }
+            updateTicket();
+        }
+            <!-- Cena del sábado -->
+            <div id="cena-sábado" class="cena-día oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="pork-adobo" data-calories="840">
+                        <div class="calorie-badge">840 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">🥞 Sábado ahumado</h3>
+                            <p class="text-blue-600 font-semibold">Paleta de cerdo en adobo</p>
+                        </div>
+                        Cerdo estofado a fuego lento en adobo de chile guajillo y ancho
+                            con batata y verduras encurtidas</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">Comodidad
+                                Elevado</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Paleta de cerdo en adobo - Cena de sábado', 840, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🌈 Experiencia completa de sábado</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Tamales oaxaqueños con mole
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                Guarnición: Quelites con cebolla
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Postre:</strong> Buñuelos con almíbar de piloncillo
+                            </div>
+                            <div class="flex items-center"><span class="text-blue-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Atole de chocolate con canela
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        // Limpia la comanda
+        function clearOrder() {
+            currentOrder = [];
+            updateTicket();
+        }
+            <!-- Cena del domingo -->
+            <div id="cena-domingo" class="cena-día oculto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="dish-card special-highlight" data-dish="chicken-mole-poblano" data-calories="760">
+                        <div class="calorie-badge">760 calorías</div>
+                        <div class="text-center mb-4">
+                            <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-2">👑 Domingo Real</h3>
+                            <p class="text-indigo-600 font-semibold">Pollo en mole poblano</p>
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Pollo de corral con mole poblano tradicional,
+                            semillas de sésamo y arroz mexicano</p>
+                        <div class="text-center mb-4">
+                            <span
+                                class="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold">Nacional
+                                Tesoro</span>
+                        </div>
+                        <button class="select-btn"
+                            onclick="toggleDishSelection(this, 'Pollo en mole poblano - Cena de domingo', 760, 0)">
+                            Selecciona este plato
+                        </botón>
+                    </div>
+                    <div class="dish-card">
+                        <h4 class="font-semibold text-gray-900 mb-3 text-center">🏰 Experiencia completa de domingo</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Aperitivo:</strong> Sopa azteca con aguacate
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                Guarnición: Frijoles refritos con queso
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                Postre: Chongos zamoranos con canela
+                            </div>
+                            <div class="flex items-center"><span class="text-indigo-500 mr-2">♥</span>
+                                <strong>Bebida:</strong> Café de olla con azúcar morena
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de alergias -->
+        <section id="alergias" class="section-content hidden">
+            <h2 class="font-playfair text-3xl font-bold mb-3 text-gray-800">⚠️ Información sobre alergias</h2>
+            Su seguridad es nuestra prioridad. Por favor, informe a nuestro personal sobre cualquier problema.
+                alergias o restricciones dietéticas.</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="dish-card">
+                    <h3 class="font-semibold text-gray-900 text-lg mb-4">🚨 Alérgenos comunes en nuestros platos</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                            <span class="text-gray-700">Gluten</span>
+                            <span class="allergy-badge">Panes, pastas</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                            <span class="text-gray-700">Lácteos</span>
+                            <span class="allergy-badge">Quesos, mantequilla</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                            <span class="text-gray-700">Huevos</span>
+                            <span class="allergy-badge">Salsas, postres</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                            Mariscos
+                            <span class="allergy-badge">Pescado, marisco</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                            <span class="text-gray-700">Frutos secos</span>
+                            <span class="allergy-badge">Nueces, almendras</span>
+                        </div>
+                    </div>
+                </div>
+
+        // Muestra el modal de pago
+        function showPaymentModal() {
+            // ... (Sin cambios)
+            if (currentOrder.length === 0) {
+                showAlert("Error", "No hay productos en la comanda.", "error");
+                return;
+            }
+            const total = currentOrder.reduce((acc, item) => acc + (item.price * item.quantity), 0) * 1.16;
+            modalTotalEl.textContent = `$${total.toFixed(2)}`;
+            paymentModal.classList.remove('hidden');
+        }
+                <div class="dish-card">
+                    <h3 class="font-semibold text-gray-900 text-lg mb-4">✅ Opciones especiales disponibles</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-green-800">Sin gluten</h4>
+                            <p class="text-sm text-green-700">Panes y pastas alternativas disponibles</p>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-green-800">Vegano</h4>
+                            <p class="text-sm text-green-700">Menú completo sin productos de origen animal</p>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-green-800">Vegetariano</h4>
+                            <p class="text-sm text-green-700">Opciones vegetarianas en todos los platos</p>
+                        </div>
+                    </div>
+                </div>
+
+        // Oculta el modal de pago
+        function hidePaymentModal() {
+            paymentModal.classList.add('hidden');
+        }
+                <div class="dish-card md:col-span-2 bg-yellow-50 border-yellow-200">
+                    <h3 class="font-semibold text-yellow-800 text-lg mb-2">📞 Contacto inmediato</h3>
+                    <p class="text-yellow-700">Si tiene alguna alergia grave, póngase en contacto directamente con el chef Franko.
+                        Antes de su visita, estamos preparados para adaptar cualquier plato a sus necesidades específicas.
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de pedidos -->
+        <section id="order" class="section-content hidden">
+            <h2 class="font-playfair text-3xl font-bold mb-3 text-gray-800">📋 Mi pedido</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">Revisa los platos que has seleccionado y completa tu pedido. Chef
+                Franko lo preparará todo con amor y atención al detalle.
+
+            <div id="orderSummary" class="mb-8">
+                <div class="dish-card">
+                    <h3 class="font-semibold text-gray-900 text-lg mb-4">🛒 Platos seleccionados</h3>
+                    <div id="platosseleccionados">
+                        <p class="text-gray-500 text-center py-8">Aún no has seleccionado ningún plato. Explora nuestro menú y selecciona
+                            ¡Tus favoritos!</p>
+                    </div>
+                    <div id="orderTotal" class="hidden border-t border-gray-200 pt-4 mt-4">
+                        <div class="flex justify-between items-center text-lg font-semibold">
+                            Total:
+                            <span id="monto total">$0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-600">
+                            <span>Total de calorías:</span>
+                            <span id="totalCalories">0 cal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        // Procesa el pago (simulado)
+        function processPayment(method) {
+            hidePaymentModal();
+            <div id="orderForm" class="order-form hidden">
+                <h3 class="font-semibold text-blue-800 text-lg mb-4">📝 Detalles del pedido</h3>
+                <form id="completeOrderForm" action="https://formspree.io/f/mblajkrl" method="POST" class="space-y-4">
+                    <!-- Campo oculto para incluir los platos seleccionados -->
+                    <input type="hidden" name="selected_dishes" id="selectedDishesInput">
+                    <input type="hidden" name="total_amount" id="totalAmountInput">
+                    <input type="hidden" name="total_calories" id="totalCaloriesInput">
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guestName" class="block text-sm font-medium text-gray-700 mb-1">Nombre del huésped
+                                *</label>
+                            <input type="text" id="guestName" name="guest_name" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label for="roomNumber" class="block text-sm font-medium text-gray-700 mb-1">Número de habitación
+                                *</label>
+                            <input type="text" id="roomNumber" name="room_number" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                placeholder="Habitación n.°">
+                        </div>
+                    </div>
+
+            // 1. Calcular totales
+            const subtotal = currentOrder.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.16;
+            const total = subtotal + tax;
+                    <div>
+                        <label for="mealTime" class="block text-sm font-medium text-gray-700 mb-1">Hora de comida preferida
+                            *</label>
+                        <select id="mealTime" name="meal_time" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Seleccione la hora preferida</option>
+                            <option value="breakfast-8am">Desayuno - 8:00 AM</option>
+                            <option value="breakfast-9am">Desayuno - 9:00 AM</option>
+                            <option value="breakfast-10am">Desayuno - 10:00 AM</option>
+                            <option value="lunch-12pm">Almuerzo - 12:00 PM</option>
+                            <option value="lunch-1pm">Almuerzo - 13:00</option>
+                            <option value="lunch-2pm">Almuerzo - 14:00</option>
+                            <option value="dinner-7pm">Cena - 7:00 PM</option>
+                            <option value="dinner-8pm">Cena - 8:00 PM</option>
+                            <option value="dinner-9pm">Cena - 9:00 PM</option>
+                        </select>
+                    </div>
+
+            // 2. Crear el objeto de la orden completada
+            const completedOrder = {
+                id: orderNumber,
+                items: JSON.parse(JSON.stringify(currentOrder)), // Copia profunda
+                subtotal: subtotal,
+                tax: tax,
+                total: total,
+                method: method,
+                date: new Date().toISOString()
+            };
+                    <div>
+                        <label for="specialRequests" class="block text-sm font-medium text-gray-700 mb-1">Especial
+                            Solicitudes o alergias</label>
+                        <textarea id="specialRequests" name="special_requests" rows="3"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Cualquier requisito dietético especial, alergia o preferencia..."></textarea>
+                    </div>
+
+            // 3. Guardar la orden en el historial y localStorage
+            saveOrder(completedOrder);
+                    <button type="submit" class="submit-order-btn">
+                        🍽️ Enviar pedido al chef Franko
+                    </botón>
+                </form>
+
+            // 4. Mostrar el modal de impresión
+            showPrintModal(completedOrder);
+        }
+                <div id="orderConfirmation" class="hidden mt-6 success-message">
+                    <h4 class="font-bold text-lg mb-2">🎉 ¡Pedido confirmado!</h4>
+                    ¡Gracias! Su pedido ha sido enviado al chef Franko. Recibirá una confirmación en breve.
+                        Los detalles de la preparación.</p>
+                    <p class="text-sm mt-2">ID del pedido: <span id="orderIdDisplay"></span></p>
+                </div>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="contact-info">
+                <h3 class="font-semibold text-yellow-800 text-lg mb-3">📞 Contacto directo - Chef Franko</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <span class="text-yellow-600 mr-3 text-xl">📱</span>
+                        <div>
+                            <p class="font-semibold text-yellow-800">WhatsApp / Teléfono</p>
+                            <p class="text-yellow-700">+52 322 1606843</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-yellow-600 mr-3 text-xl">⏰</span>
+                        <div>
+                            <p class="font-semibold text-yellow-800">Disponible</p>
+                            <p class="text-yellow-700">Diariamente de 7:00 a 22:00</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-yellow-700 text-sm mt-3">
+                    Para asistencia inmediata, necesidades dietéticas especiales o cambios de última hora, contacte con el chef Franko.
+                    directamente a través de WhatsApp.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Resumen del carrito flotante -->
+    <div id="floatingCart" class="cart-summary hidden">
+        <h4 class="font-semibold text-gray-900 mb-3">🛒 Tu pedido</h4>
+        <div id="cartItems"></div>
+        <div class="border-t border-gray-200 pt-3 mt-3">
+            <div class="flex justify-between font-semibold">
+                Total:
+                <span id="cartTotal">$0</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>Calorías:</span>
+                <span id="cartCalories">0 cal</span>
+            </div>
+        </div>
+        <button onclick="showSection('order', document.querySelector('[onclick*=\" order\"]'))"
+            clase="submit-order-btn mt-3">
+            Orden de revisión
+        </botón>
+    </div>
+
+        // --- NUEVAS FUNCIONES DE HISTORIAL Y TICKETS ---
+    <footer class="bg-white border-t border-gray-200 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-600 mb-2">© 2024 Verano Estate - Chef Franko</p>
+            <p class="text-sm text-gray-500">Una experiencia culinaria inolvidable en cada plato</p>
+        </div>
+    </footer>
+
+        // Carga el historial desde localStorage
+        function loadOrderHistory() {
+            const savedHistory = localStorage.getItem('posHistory');
+            if (savedHistory) {
+                orderHistory = JSON.parse(savedHistory);
+                // Asegurar que el próximo número de orden sea el siguiente al más alto
+                if (orderHistory.length > 0) {
+                    const lastOrder = orderHistory[orderHistory.length - 1];
+                    orderNumber = lastOrder.id + 1;
+                }
+    <script>
+        // Gestión de pedidos
+        sea ​​selectedDishes = [];
+        Sea cantidadTotal = 0;
+        Sea totalCalorías = 0;
+
+        función mostrarSección(idSección, botón) {
+            // Ocultar todas las secciones
+            const secciones = document.querySelectorAll('.section-content');
+            secciones.forEach(sección => {
+                sección.classList.add('oculto');
+            });
+
+            // Eliminar la clase activa de todos los botones
+            const botones = document.querySelectorAll('.nav-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada y activar el botón
+            document.getElementById(sectionId).classList.remove('hidden');
+            botón.classList.add('activo');
+        }
+
+        función mostrarDíaDeDesayuno(día, botón) {
+            // Ocultar todos los días de desayuno
+            const díasDeDesayuno = document.querySelectorAll('.día-de-desayuno');
+            díasDeDesayuno.paraCada(elementoDía => {
+                dayElement.classList.add('hidden');
+            });
+
+            // Eliminar la clase activa de todos los botones del día en la sección de desayuno
+            const dayButtons = document.querySelectorAll('#breakfast .day-btn');
+            dayButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar el día seleccionado y activar el botón
+            document.getElementById('breakfast-' + day).classList.remove('hidden');
+            botón.classList.add('activo');
+        }
+
+        // Guarda la orden en el historial y en localStorage
+        function saveOrder(orderData) {
+            orderHistory.push(orderData);
+            localStorage.setItem('posHistory', JSON.stringify(orderHistory));
+        función mostrarDíaDeAlmuerzo(día, botón) {
+            // Ocultar todos los días de almuerzo
+            const lunchDays = document.querySelectorAll('.lunch-day');
+            lunchDays.forEach(dayElement => {
+                dayElement.classList.add('hidden');
+            });
+
+            // Eliminar la clase activa de todos los botones del día del almuerzo
+            const dayButtons = document.querySelectorAll('#lunch .day-btn');
+            dayButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar el día seleccionado y activar el botón
+            document.getElementById('lunch-' + day).classList.remove('hidden');
+            botón.classList.add('activo');
+        }
+
+        // Muestra el modal de historial
+        function showHistoryModal() {
+            const historyList = document.getElementById('history-list');
+            historyList.innerHTML = ''; // Limpiar lista
+        función mostrarCenaDía(día, botón) {
+            // Ocultar todos los días de cena
+            const dinnerDays = document.querySelectorAll('.dinner-day');
+            dinnerDays.forEach(dayElement => {
+                dayElement.classList.add('hidden');
+            });
+
+            if (orderHistory.length === 0) {
+                historyList.innerHTML = '<p class="text-gray-400 text-center mt-10">No hay órdenes en el historial.</p>';
+            } else {
+                // Mostrar en orden reverso (más nuevo primero)
+                [...orderHistory].reverse().forEach(order => {
+                    const orderCard = document.createElement('div');
+                    orderCard.className = 'bg-gray-700 rounded-lg p-4 shadow-md';
+            // Eliminar la clase activa de todos los botones del día de la cena
+            const dayButtons = document.querySelectorAll('#dinner .day-btn');
+            dayButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+                    const itemsHtml = order.items.map(item => 
+                        `<li class="text-sm text-gray-300">${item.quantity} x ${item.name}</li>`
+                    ).join('');
+            // Mostrar el día seleccionado y activar el botón
+            document.getElementById('dinner-' + day).classList.remove('hidden');
+            botón.classList.add('activo');
+        }
+
+                    orderCard.innerHTML = `
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-xl text-cyan-400">Orden #${order.id}</span>
+                            <span class="font-bold text-xl text-white">$${order.total.toFixed(2)}</span>
+                        </div>
+                        <div class="text-gray-400 text-sm mb-3">
+                            ${new Date(order.date).toLocaleString('es-MX')} - Pagado con ${order.method}
+                        </div>
+                        <ul class="list-disc list-inside mb-2">${itemsHtml}</ul>
+                    `;
+                    historyList.appendChild(orderCard);
+        función alternarSelecciónPlato(botón, nombrePlato, calorías, precio) {
+            const dishCard = button.closest('.dish-card');
+            const dishId = dishCard.dataset.dish;
+
+            // Comprobar si el plato ya está seleccionado
+            const índiceExistente = platosSeleccionados.findIndex(plato => plato.id === idPlato);
+
+            si (índiceExistente > -1) {
+                // Retirar el plato
+                selectedDishes.splice(existingIndex, 1);
+                dishCard.classList.remove('selected');
+                botón.classList.remove('selected');
+                botón.textContent = `Seleccione este plato`;
+                Importe total -= precio;
+                calorías totales -= calorías;
+            } demás {
+                // Añadir plato
+                platosSeleccionados.push({
+                    id: dishId,
+                    nombre: nombreDelPlato,
+                    calorías: calorías,
+                    precio: precio
+                });
+                dishCard.classList.add('selected');
+                botón.classList.add('seleccionado');
+                botón.textoContenido = '✓ Seleccionado';
+                importeTotal += precio;
+                calorías totales += calorías;
+            }
+
+            historyModal.classList.remove('hidden');
+            actualizarPantallaDelCarrito();
+            actualizarResumenDePedido();
+        }
+
+        // Oculta el modal de historial
+        function hideHistoryModal() {
+            historyModal.classList.add('hidden');
+        función actualizarPantallaDelCarrito() {
+            const carritoflotante = document.getElementById('carritoflotante');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartCalories = document.getElementById('cartCalories');
+
+            if (selectedDishes.length === 0) {
+                floatingCart.classList.add('hidden');
+                devolver;
+            }
+
+        // Muestra el modal de impresión con los datos de la orden
+        function showPrintModal(order) {
+            document.getElementById('print-order-id').textContent = order.id;
+            document.getElementById('print-date').textContent = new Date(order.date).toLocaleString('es-MX');
+            document.getElementById('print-method').textContent = order.method;
+            floatingCart.classList.remove('hidden');
+
+            const itemsContainer = document.getElementById('print-items');
+            itemsContainer.innerHTML = '';
+            order.items.forEach(item => {
+                itemsContainer.innerHTML += `
+                    <div class="flex justify-between">
+                        <span>${item.quantity} x ${item.name}</span>
+                        <span>$${(item.price * item.quantity).toFixed(2)}</span>
+            // Actualizar artículos del carrito
+            cartItems.innerHTML = selectedDishes.map(dish => `
+                <div class="cart-item">
+                    <div>
+                        <div class="text-sm font-medium">${dish.name.split(' - ')[0]}</div>
+                        <div class="text-xs text-gray-500">${dish.calories} cal</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('print-subtotal').textContent = `$${order.subtotal.toFixed(2)}`;
+            document.getElementById('print-tax').textContent = `$${order.tax.toFixed(2)}`;
+            document.getElementById('print-total').textContent = `$${order.total.toFixed(2)}`;
+                </div>
+            `).join('');
+
+            printModal.classList.remove('hidden');
+            cartTotal.textContent = `${selectedDishes.length} platos`;
+            cartCalories.textContent = `${totalCalories} cal`;
+        }
+
+        // Oculta el modal de impresión
+        function hidePrintModal() {
+            printModal.classList.add('hidden');
+        función actualizarResumenDePedido() {
+            const selectedDishesDiv = document.getElementById('selectedDishes');
+            const ordenTotal = document.getElementById('pedidoTotal');
+            const orderForm = document.getElementById('orderForm');
+            const montototalSpan = document.getElementById('montototal');
+            const totalCaloriesSpan = document.getElementById('totalCalories');
+
+            if (selectedDishes.length === 0) {
+                selectedDishesDiv.innerHTML = '<p class="text-gray-500 text-center py-8">Aún no se han seleccionado platos. ¡Explore nuestro menú y seleccione sus favoritos!</p>';
+                orderTotal.classList.add('oculto');
+                orderForm.classList.add('hidden');
+                devolver;
+            }
+
+        // Finaliza la orden (después de imprimir/cerrar modal)
+        function finalizeOrder() {
+            hidePrintModal();
+            showAlert("¡Orden Guardada!", `La orden #${orderNumber} ha sido procesada y guardada.`, "success");
+            // Mostrar platos seleccionados
+            selectedDishesDiv.innerHTML = selectedDishes.map(dish => `
+                <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                    <div>
+                        <h4 class="font-medium">${dish.name}</h4>
+                        <p class="text-sm text-gray-600">${dish.calories} calorías</p>
+                    </div>
+                    <div class="text-right">
+                        <button onclick="removeDishFromOrder('${dish.id}')" class="text-red-500 text-sm hover:text-red-700">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Mostrar totales
+            orderTotal.classList.remove('oculto');
+            orderForm.classList.remove('hidden');
+            totalAmountSpan.textContent = `${selectedDishes.length} platos`;
+            totalCaloriesSpan.textContent = `${totalCalories} cal`;
+
+            // Actualizar campos de formulario ocultos
+            document.getElementById('selectedDishesInput').value = selectedDishes.map(dish => dish.name).join(', ');
+            document.getElementById('totalAmountInput').value = `${selectedDishes.length} platos`;
+            document.getElementById('totalCaloriesInput').value = `${totalCalories} calorías`;
+        }
+
+            // Incrementar número de orden y limpiar comanda
+            orderNumber++;
+            orderNumberEl.textContent = orderNumber;
+            clearOrder();
+        función eliminarPlatoDelPedido(idPlato) {
+            const dishIndex = selectedDishes.findIndex(dish => dish.id === dishId);
+            si (dishIndex > -1) {
+                const plato = platosSeleccionados[índicePlato];
+                Cantidad total -= precio del plato;
+                calorías totales -= calorías del plato;
+                platosSeleccionados.empalmar(índiceDelPlato, 1);
+
+                // Actualizar interfaz de usuario
+                const dishCard = document.querySelector(`[data-dish="${dishId}"]`);
+                si (dishCard) {
+                    dishCard.classList.remove('selected');
+                    const botón = dishCard.querySelector('.select-btn');
+                    si (botón) {
+                        botón.classList.remove('selected');
+                        botón.textoContenido = 'Seleccionar este plato';
+                    }
+                }
+
+        // Dispara la impresión del ticket
+        function printTicket() {
+            window.print();
+                actualizarPantallaDelCarrito();
+                actualizarResumenDePedido();
+            }
+        }
+
+        // Gestionar el envío del formulario de pedido
+        document.getElementById('completeOrderForm').addEventListener('submit', function (e) {
+            // Actualizar los campos ocultos antes de enviar
+            document.getElementById('selectedDishesInput').value = selectedDishes.map(dish => dish.name).join(', ');
+            document.getElementById('totalAmountInput').value = `${selectedDishes.length} platos`;
+            document.getElementById('totalCaloriesInput').value = `${totalCalories} calorías`;
+
+            // Generar ID de pedido para mostrar
+            const orderId = 'VE' + Date.now().toString().slice(-6);
+
+            // Mostrar confirmación inmediatamente
+            document.getElementById('orderIdDisplay').textContent = orderId;
+            document.getElementById('orderConfirmation').classList.remove('hidden');
+            this.style.display = 'none';
+
+            // Reiniciar después de 10 segundos
+            setTimeout(() => {
+                // Restablecer formulario y selecciones
+                platos seleccionados = [];
+                Monto total = 0;
+                calorías totales = 0;
+
+                // Restablecer interfaz de usuario
+                document.querySelectorAll('.dish-card.selected').forEach(card => {
+                    tarjeta.classList.remove('selected');
+                    const botón = card.querySelector('.select-btn.selected');
+                    si (botón) {
+                        botón.classList.remove('selected');
+                        botón.textoContenido = 'Seleccionar este plato';
+                    }
+                });
+
+        // Muestra una alerta personalizada
+        function showAlert(title, message, type = "success") {
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const alertIcon = document.getElementById('alert-icon');
+            const alertButton = alertModal.querySelector('button');
+            const alertBorder = alertModal.querySelector('.bg-gray-800');
+                actualizarPantallaDelCarrito();
+                actualizarResumenDePedido();
+
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+                // Ocultar la confirmación y mostrar el formulario nuevamente
+                document.getElementById('orderConfirmation').classList.add('hidden');
+                this.style.display = 'block';
+                this.reset();
+
+            if (type === 'success') {
+                alertIcon.innerHTML = '<ion-icon name="checkmark-circle-outline"></ion-icon>';
+                alertIcon.className = 'flex items-center justify-center text-green-500 text-6xl mb-4';
+                alertButton.className = 'bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg transition duration-200';
+                alertBorder.className = 'bg-gray-800 rounded-lg shadow-2xl p-8 w-full max-w-sm border-t-4 border-green-500';
+            } else if (type === 'error') {
+                alertIcon.innerHTML = '<ion-icon name="alert-circle-outline"></ion-icon>';
+                alertIcon.className = 'flex items-center justify-center text-red-500 text-6xl mb-4';
+                alertButton.className = 'bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg transition duration-200';
+                alertBorder.className = 'bg-gray-800 rounded-lg shadow-2xl p-8 w-full max-w-sm border-t-4 border-red-500';
+            }
+                // Volver a la sección de desayuno
+                mostrarSección('desayuno', document.querySelector('.nav-btn'));
+            }, 10000);
+        });
+
+            alertModal.classList.remove('hidden');
+        }
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mostrar la sección de desayuno por defecto
+            mostrarSección('desayuno', document.querySelector('.nav-btn.active'));
+
+        // Oculta la alerta personalizada
+        function hideAlertModal() {
+            alertModal.classList.add('hidden');
+        }
+            // Mostrar el desayuno del lunes por defecto
+            mostrarDíaDeDesayuno('lunes', document.querySelector('#breakfast .day-btn.active'));
+
+            // Mostrar el almuerzo del lunes por defecto cuando se abra la sección de almuerzo
+            mostrarDíaDeAlmuerzo('lunes', document.querySelector('#almuerzo .day-btn.active'));
+
+        // Iniciar la aplicación cuando se carga la página
+        document.addEventListener('DOMContentLoaded', init);
+            // Mostrar la cena del lunes por defecto cuando se abra la sección de cenas
+            mostrarCenaDía('lunes', document.querySelector('#cena .day-btn.active'));
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9785e8fa026ff863',t:'MTc1Njc0MTY4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
+Nota
+Destacar
+Explicar
